@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   CryptoLab — Styles globaux
+   Interface sombre professionnelle
+   ============================================================ */
+
+:root {
+  --color-bg: #0a0a0f;
+  --color-bg-secondary: #12121a;
+  --color-bg-card: #1a1a26;
+  --color-border: #2a2a3d;
+  --color-text: #e8e8f0;
+  --color-text-muted: #9898b0;
+  --color-profit: #00d68f;
+  --color-loss: #ff4d4d;
+  --color-warning: #ffb347;
+  --color-paper: #7c6af7;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Scrollbar sombre ──────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a56;
+}
+
+/* ─── Classes utilitaires ─────────────────────────────────── */
+@layer components {
+  .card {
+    @apply bg-background-card border border-border rounded-lg p-4;
+  }
+
+  .profit {
+    @apply text-profit font-mono;
+  }
+
+  .loss {
+    @apply text-loss font-mono;
+  }
+
+  .paper-badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold
+           bg-paper-dim text-paper border border-paper/30 animate-pulse-slow;
+  }
+}
